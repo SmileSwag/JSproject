@@ -53,3 +53,19 @@ body {
     position: relative;
     user-select: none;
 }
+
+.boxes {
+    position: relative;
+}
+
+.boxes.active-player {
+    background-color: gold;
+    color: black;
+    font-weight: bold;
+}
+
+.player-token {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 1.2rem;
+}
