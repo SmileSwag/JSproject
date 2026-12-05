@@ -47,7 +47,7 @@ rollButton.addEventListener('click', () => {
 
     if (currentPosition === winningSquare) {
         setTimeout(() => {
-            alert("🎉 Congratulations! You found the Gold Rush treasure!");
+            window.location.href ="winning.html"
             resetGame();
         }, 300);
     }

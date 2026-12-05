@@ -591,3 +591,125 @@ body.page-info p strong {
 .nav-links a{
     font-size: 4rem;
 }
+
+/* WINNING SCREEN */
+
+.win-container {
+    background-color: var(--panel);
+    border: 3px solid var(--border-gold);
+    border-radius: var(--radius);
+    box-shadow: 0 0 25px var(--shadow);
+    padding: 40px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    animation: appear 0.8s ease;
+}
+
+.victory-icon {
+    font-size: 65px;
+    animation: bounce 1s infinite alternate;
+}
+
+.win-container h1 {
+    color: var(--gold);
+    font-size: 50px;
+    margin: 15px 0;
+    text-shadow: 3px 3px var(--shadow);
+}
+
+.win-message {
+    color: var(--cream);
+    font-size: 17px;
+}
+
+.gold-display {
+    background-color: var(--panel-light);
+    border: 2px solid var(--border-gold);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.gold-icon {
+    font-size: 35px;
+}
+
+.gold-display h2 {
+    color: var(--orange);
+    font-size: 20px;
+}
+
+.score {
+    color: var(--gold);
+    font-size: 45px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.victory-text {
+    color: var(--gold);
+    font-size: 20px;
+}
+
+.win-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.win-buttons a {
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 6px;
+    font-size: 18px;
+    transition: var(--transition);
+}
+
+.play-btn {
+    background-color: var(--gold);
+    color: var(--bg-dark);
+    border: 2px solid var(--orange);
+}
+
+.menu-btn {
+    background-color: var(--panel-light);
+    color: var(--cream);
+    border: 2px solid var(--border-gold);
+}
+
+.win-buttons a:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+
+@keyframes bounce {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .win-container {
+        padding: 25px;
+    }
+
+    .win-container h1 {
+        font-size: 38px;
+    }
+}
