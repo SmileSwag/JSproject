@@ -50,7 +50,6 @@ p {
     color: var(--cream);
 }
 
-nav,
 .navbar {
     width: 100%;
     max-width: 1000px;
@@ -501,4 +500,94 @@ body.page-info p strong {
 .gameover-page a:hover {
     background-color: var(--gold);
     transform: translateY(-2px);
+}
+
+.game-nav{
+    background-color: var(--panel-light);
+    width: 50%;
+    height: 700px;
+    border:2px solid var(--border-gold);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-nav p {
+    font-size: 6rem;
+}
+
+.gold-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    font-size: 28px;
+}
+
+.mining-tool {
+    display: inline-block;
+    transform-origin: 50% 80%;
+    animation: hammer-hit 1.5s infinite;
+}
+
+.gold-text {
+    display: inline-block;
+    color: var(--cream);
+    text-shadow: 2px 2px 0 #8b6508;
+    animation: crack 1.5s infinite;
+}
+
+@keyframes hammer-hit {
+    0%, 35%, 100% {
+        transform: rotate(0);
+    }
+
+    45% {
+        transform: rotate(-45deg) translateY(-5px);
+    }
+
+    55% {
+        transform: rotate(35deg) translateY(3px);
+    }
+
+    60% {
+        transform: rotate(0);
+    }
+}
+
+@keyframes crack {
+    0%, 54%, 100% {
+        transform: scale(1);
+        filter: none;
+    }
+
+    55% {
+        transform: scale(1.08) rotate(-2deg);
+        filter: brightness(1.8);
+    }
+
+    65% {
+        transform: scale(0.97);
+        filter: brightness(0.7);
+    }
+
+    75% {
+        transform: scale(1);
+        filter: none;
+    }
+}
+
+.nav-links{
+    list-style: none;
+}
+.nav-links li{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+.nav-links a{
+    font-size: 4rem;
 }
