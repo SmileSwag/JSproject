@@ -13,11 +13,21 @@
         <label for="" class="name-lable">Enter your name<input type="text" class="player-name"
                 placeholder="Name"></label>
 
-    <div class="game-button">
-        <button class="roll-dice"><a href="index.html" style="color: #200F09; text-decoration: none;">Play</a></button>
+<div class="game-button">
+        <button type="button" id="play-btn" class="roll-dice">Play</button>
     </div>
-    </div>
+</div>
 
+<script>
+    const nameInput = document.querySelector('.player-name');
+    const playBtn = document.getElementById('play-btn');
+
+    playBtn.addEventListener('click', () => {
+        const enteredName = nameInput.value.trim();
+        localStorage.setItem('goldRushPlayerName', enteredName || 'PLAYER 1');
+        window.location.href = 'index.html';
+    });
+</script>
 </body>
 
 </html>
