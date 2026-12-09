@@ -739,3 +739,32 @@ body.page-info p strong {
     margin-top: 20px;
     margin-bottom: 20px;
 }
+/*character and dice css*/
+.dice-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.dice-sprite {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background-image: url("../assets/six\ sided\ die.png");
+    background-size: 288px 720px;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    background-position: 0px -480px;
+}
+.player-token {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
