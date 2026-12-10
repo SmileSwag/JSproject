@@ -7,7 +7,7 @@ const teleports = {
   29: 2,
   8: 27,
 };
-const gameOverSquares = [19];
+const gameOverSquares = [19, 28, 11];
 
 function nameupdate(customName) {
   const playerDisplay = document.querySelector(".player p");

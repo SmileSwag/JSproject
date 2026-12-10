@@ -11,7 +11,7 @@ TELEPORTS = {
     29: 2,
     8: 27,
 }
-GAME_OVER_SQUARES = {28, 19}
+GAME_OVER_SQUARES = {28, 19, 11}
 
 
 @app.route("/")
