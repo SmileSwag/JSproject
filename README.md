@@ -65,7 +65,7 @@ Page flow: `main.html` → `name.html` → `index.html` → `winning.html` or `g
 ## Team
 
 - **Hamid:** HTML and CSS
-- **Kerver:** CSS
+- **Krevor:** CSS
 - **Paisley:** JAVASCRIPT
 
 ## Ideas for the future
