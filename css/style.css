@@ -203,7 +203,7 @@ nav a:hover,
     position: relative;
     user-select: none;
 }
-
+/* Alternates square colors across odd and even rows to create a checkerboard pattern */
 .row1:nth-child(odd) .boxes:nth-child(even),
 .row1:nth-child(even) .boxes:nth-child(odd) {
     background-color: #C58A45;
@@ -748,13 +748,13 @@ body.page-info p strong {
 }
 
 .dice-sprite {
-    width: 48px;
+    width: 48px; /*Visible size for a single dice tile*/
     height: 48px;
     flex-shrink: 0;
     background-image: url("../assets/six\ sided\ die.png");
-    background-size: 288px 720px;
-    background-repeat: no-repeat;
-    image-rendering: pixelated;
+    background-size: 288px 720px; /*6 * 48 = 288 and 15 * 48 = 720*/
+    background-repeat: no-repeat; /*Prevents adjacent frames*/
+    image-rendering: pixelated; /*Keep art pixelated not blurry*/
     background-position: 0px -480px;
 }
 .player-token {
@@ -763,7 +763,7 @@ body.page-info p strong {
     right: 4px;
     width: 72%;
     height: 72%;
-    object-fit: contain;
+    object-fit: contain; /*Prevents cropping, keeps proper ratio*/
     image-rendering: pixelated;
     pointer-events: none;
     filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));

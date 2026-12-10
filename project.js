@@ -1,13 +1,13 @@
-let currentPosition = 1;
+let currentPosition = 1; /*Start square*/
 let rollCount = 0;
 const winningSquare = 30;
-
+/*Teleports*/
 const teleports = {
   15: 5,
-  29: 2,
+  29: 2, 
   8: 27,
 };
-const gameOverSquares = [19, 28, 11];
+const gameOverSquares = [19, 28, 11]; /*Instant loss squares*/
 
 function nameupdate(customName) {
   const playerDisplay = document.querySelector(".player p");
@@ -15,7 +15,7 @@ function nameupdate(customName) {
 
   const savedName = (
     customName ??
-    localStorage.getItem("goldRushPlayerName") ??
+    localStorage.getItem("goldRushPlayerName") ?? /*Reads name from local storage*/
     ""
   ).trim();
   playerDisplay.textContent = savedName ? savedName.toUpperCase() : "PLAYER 1";
@@ -45,9 +45,9 @@ function initGame() {
   if (!rollButton || allBoxes.length === 0) return;
 
   const TILE_SIZE = 48;
-  const GOLD_ROW_Y = -(10 * TILE_SIZE);
-  const SPIN_ROW_Y = -(14 * TILE_SIZE);
-  let isRolling = false;
+  const GOLD_ROW_Y = -(10 * TILE_SIZE); /*Calculating gold faced dice (-480px)*/
+  const SPIN_ROW_Y = -(14 * TILE_SIZE); /*Calc for animation from sheet (-672px)*/
+  let isRolling = false; /*Stop 2nd roll if animation is active*/
 
   function showDiceFace(faceNumber) {
     if (!diceSprite) return;
@@ -61,12 +61,12 @@ function initGame() {
       return;
     }
 
-    let frame = 0;
-    const totalFrames = 10;
+    let frame = 0; /*Current animation counter*/
+    const totalFrames = 10; /*Total frames before stopping on finalroll*/
 
     const interval = setInterval(() => {
       const colX = -((frame % 6) * TILE_SIZE);
-      diceSprite.style.backgroundPosition = `${colX}px ${SPIN_ROW_Y}px`;
+      diceSprite.style.backgroundPosition = `${colX}px ${SPIN_ROW_Y}px`;/*Uses spin row animation*/
       frame++;
 
       if (frame >= totalFrames) {
@@ -74,7 +74,7 @@ function initGame() {
         showDiceFace(finalRoll);
         onComplete();
       }
-    }, 65);
+    }, 65); /*Run every 65 milliseconds (total 650)*/
   }
 
   function updateBoardUI() {
@@ -85,15 +85,15 @@ function initGame() {
       box.classList.toggle("active-player", isCurrent);
       const existingToken = box.querySelector(".player-token");
       if (existingToken) {
-        existingToken.remove();
+        existingToken.remove(); /*Removes old character img = no duplicates filling the board*/
       }
 
       if (isCurrent) {
         const token = document.createElement("img");
-        token.className = "player-token";
-        token.src = "assets/Warrior_Idle_01.png";
+        token.className = "player-token"; /*positioning and pixel styling*/
+        token.src = "assets/Warrior_Idle_01.png"; 
         token.alt = "Player character";
-        box.appendChild(token);
+        box.appendChild(token); /*Places character on current square*/
       }
     });
   }
@@ -119,8 +119,8 @@ function initGame() {
     const diceRoll = Math.floor(Math.random() * 6) + 1;
 
     animateDiceRoll(diceRoll, () => {
-      isRolling = false;
-      rollButton.disabled = false;
+      isRolling = false; /*Enables rolling after animation*/
+      rollButton.disabled = false; /*unlocks roll for next turn*/
       rollCount += 1;
 
       if (rollDisplay) {
@@ -131,18 +131,18 @@ function initGame() {
 
       if (nextPosition > winningSquare) {
         if (rollDisplay) {
-          rollDisplay.textContent = `Rolled: ${diceRoll} (Need exact roll!) | Moves: ${rollCount}`;
+          rollDisplay.textContent = `Rolled: ${diceRoll} (Need exact roll!) | Moves: ${rollCount}`; /*Stops you from going past final square*/
         }
-        return;
+        return; /*If not exact roll. Stay in same position*/
       }
 
       currentPosition = nextPosition;
 
       if (gameOverSquares.includes(currentPosition)) {
-        updateBoardUI();
+        updateBoardUI(); /*Makes you briefly teleport to bomb square before game ends*/
         setTimeout(() => {
           window.location.href = "gameover.html";
-        }, 400);
+        }, 400); /*400ms gap between gameover screen*/
         return;
       }
 
@@ -159,15 +159,15 @@ function initGame() {
       if (currentPosition === winningSquare) {
         const finalMoves = rollCount;
         const currentPlayer =
-          localStorage.getItem("goldRushPlayerName") || "PLAYER 1";
+          localStorage.getItem("goldRushPlayerName") || "PLAYER 1"; /*gets player name*/
 
-        localStorage.setItem("goldRushLastMoves", String(finalMoves));
-        saveScoreToLeaderboard(currentPlayer, finalMoves);
+        localStorage.setItem("goldRushLastMoves", String(finalMoves)); /*Saves count for winning.html*/
+        saveScoreToLeaderboard(currentPlayer, finalMoves); /*Updates leaderboard in local*/
 
         setTimeout(() => {
           resetGame();
           window.location.href = "winning.html";
-        }, 300);
+        }, 300); /*Victory screen after 300ms*/
       }
     });
   });
